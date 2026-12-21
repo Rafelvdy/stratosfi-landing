@@ -37,24 +37,36 @@ export function Work() {
 function Case({ study, flipped }: { study: CaseStudy; flipped: boolean }) {
   return (
     <article className={[styles.case, flipped && styles.flipped].filter(Boolean).join(" ")}>
-      <figure className={styles.frame} data-frame>
-        <div className={styles.frameBar} aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <span className="readout">{study.domain}</span>
-        </div>
-        <div className={styles.frameBody}>
+      <div className={styles.showcase}>
+        <figure className={styles.browser} data-frame>
+          <div className={styles.browserBar} aria-hidden="true">
+            <span className={styles.dots}>
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className={`${styles.address} readout`}>{study.domain}</span>
+          </div>
           <Image
-            src={study.image.src}
-            alt={study.image.alt}
-            width={1440}
-            height={900}
+            className={styles.screen}
+            src={study.screens.desktop.src}
+            alt={study.screens.desktop.alt}
+            width={2880}
+            height={1800}
             sizes="(max-width: 900px) 100vw, 66vw"
-            data-drift
           />
-        </div>
-      </figure>
+        </figure>
+        <figure className={styles.phone} data-float>
+          <Image
+            className={styles.screen}
+            src={study.screens.mobile.src}
+            alt={study.screens.mobile.alt}
+            width={780}
+            height={1688}
+            sizes="(max-width: 900px) 34vw, 16vw"
+          />
+        </figure>
+      </div>
       <div className={styles.info}>
         <h3 className="h3">{study.name}</h3>
         <p>{study.summary}</p>
