@@ -1,0 +1,118 @@
+/* Stratosfi brand tokens. The ONLY file that changes per brand.
+   Tier 1: primitives (never used by components).
+   Tier 2: semantic roles per mode (components use only these). */
+:root{
+  /* primitives: the climb from blue sky to the edge of space */
+  --sky-50:#F4F6FB;   /* Cloud deck */
+  --sky-100:#E3E8F8;
+  --sky-200:#D6DDFC;  /* Haze: muted text on blue grounds */
+  --sky-300:#C9D1EE;
+  --sky-400:#6878C0;
+  --sky-500:#2447E8;  /* Stratos blue: primary */
+  --sky-600:#1631B4;  /* Troposphere */
+  --sky-700:#0E1F78;  /* Stratosphere */
+  --sky-800:#0A1450;  /* Ozone: ink */
+  --sky-900:#070B2B;  /* Stratopause: night */
+  --slate-600:#3A4472;
+  --glow-400:#8EF5B4; /* Airglow: the one accent */
+  --glow-700:#1A7F4B;
+  --flare-600:#C42B30;
+  --flare-200:#FFB3B5;
+  --white:#FFFFFF;
+  --line-on-dark:rgba(255,255,255,.22);
+  --field-on-dark:rgba(255,255,255,.6);
+
+  /* type */
+  /* families are loaded by next/font in src/app/layout.tsx */
+  --font-display:var(--font-anybody),system-ui,sans-serif; /* wide, set at wdth 110-150 */
+  --font-body:var(--font-geist),system-ui,sans-serif;
+  --font-mono:var(--font-geist-mono),ui-monospace,monospace; /* instrument readouts only */
+  --display-stretch:125%;
+  --radius:4px;
+}
+
+/* semantic: cloud mode (light, default) */
+:root,[data-mode="cloud"]{
+  --background:var(--sky-50);
+  --foreground:var(--sky-800);
+  --card:var(--white);
+  --card-foreground:var(--sky-800);
+  --popover:var(--white);
+  --popover-foreground:var(--sky-800);
+  --primary:var(--sky-500);
+  --primary-foreground:var(--white);
+  --primary-hover:var(--sky-800);
+  --secondary:var(--sky-800);
+  --secondary-foreground:var(--white);
+  --muted:var(--sky-100);
+  --muted-foreground:var(--slate-600);
+  --accent:var(--glow-400);
+  --accent-foreground:var(--sky-900);
+  --destructive:var(--flare-600);
+  --destructive-foreground:var(--white);
+  --success:var(--glow-700);
+  --success-foreground:var(--white);
+  --warning:#8A5300;
+  --warning-foreground:var(--white);
+  --info:var(--sky-500);
+  --info-foreground:var(--white);
+  --border:var(--sky-300);
+  --border-strong:var(--sky-800);
+  --input:var(--sky-400);
+  --ring:var(--sky-500);
+  --fill-hover:var(--sky-500);     /* whole-row hover fill */
+  --fill-hover-foreground:var(--white);
+  --chart-1:var(--sky-500);--chart-2:var(--glow-700);--chart-3:var(--sky-800);--chart-4:var(--sky-400);--chart-5:var(--flare-600);
+  --sidebar:var(--white);--sidebar-foreground:var(--sky-800);--sidebar-primary:var(--sky-500);--sidebar-primary-foreground:var(--white);--sidebar-accent:var(--sky-100);--sidebar-accent-foreground:var(--sky-800);--sidebar-border:var(--sky-300);--sidebar-ring:var(--sky-500);
+}
+
+/* sky mode (dark): designed, not inverted */
+[data-mode="sky"],.dark{
+  --background:var(--sky-900);
+  --foreground:var(--white);
+  --card:var(--sky-800);
+  --card-foreground:var(--white);
+  --popover:var(--sky-800);
+  --popover-foreground:var(--white);
+  --primary:var(--white);
+  --primary-foreground:var(--sky-800);
+  --primary-hover:var(--glow-400);
+  --secondary:transparent;
+  --secondary-foreground:var(--white);
+  --muted:var(--sky-700);
+  --muted-foreground:var(--sky-200);
+  --destructive:var(--flare-200);
+  --destructive-foreground:var(--sky-900);
+  --success:var(--glow-400);
+  --success-foreground:var(--sky-900);
+  --border:var(--line-on-dark);
+  --border-strong:var(--white);
+  --input:var(--field-on-dark);
+  --ring:var(--glow-400);
+  --fill-hover:var(--white);
+  --fill-hover-foreground:var(--sky-800);
+}
+
+/* glow mode: the accent flooded once, at the top of the climb */
+[data-mode="glow"]{
+  --background:var(--glow-400);
+  --foreground:var(--sky-900);
+  --card:var(--glow-400);
+  --card-foreground:var(--sky-900);
+  --primary:var(--sky-900);
+  --primary-foreground:var(--white);
+  --primary-hover:var(--sky-500);
+  --muted-foreground:#1E2A55;
+  --destructive:#9E1F24;
+  --border:var(--sky-900);
+  --border-strong:var(--sky-900);
+  --input:var(--sky-900);
+  --ring:var(--sky-900);
+}
+
+/* altitude grounds: each sky section sits one layer higher */
+[data-alt="0"]{--background:var(--sky-500)}
+[data-alt="1"]{--background:var(--sky-600)}
+[data-alt="2"]{--background:var(--sky-700)}
+[data-alt="3"]{--background:var(--sky-800)}
+[data-alt="4"]{--background:var(--sky-900)}

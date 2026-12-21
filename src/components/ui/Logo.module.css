@@ -1,0 +1,47 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 22px;
+  letter-spacing: -0.005em;
+  min-height: var(--hit);
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.arc {
+  stroke: currentColor;
+}
+
+.sun {
+  fill: var(--accent);
+}
+
+[data-mode="cloud"] .sun,
+[data-mode="glow"] .sun {
+  fill: currentColor;
+}
+
+@media (max-width: 480px) {
+  .word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .mark {
+    width: 34px;
+    height: 34px;
+  }
+}

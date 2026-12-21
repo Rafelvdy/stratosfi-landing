@@ -1,0 +1,83 @@
+.list {
+  list-style: none;
+  padding: 0;
+  border-top: 1.5px solid var(--border-strong);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 0.9fr);
+  gap: 16px 48px;
+  padding: 36px 20px;
+  border-bottom: 1px solid var(--border);
+  isolation: isolate;
+  transition: color var(--dur-fast);
+}
+
+/* Whole-row fill that wipes up from the bottom on hover. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fill-hover);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform var(--dur) var(--ease-out);
+  z-index: -1;
+}
+
+.meta {
+  margin-top: 10px;
+}
+
+.description {
+  color: var(--muted-foreground);
+}
+
+.meta,
+.description {
+  transition: color var(--dur-fast);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 130%;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1;
+  text-align: right;
+}
+
+.price small {
+  display: block;
+  font: var(--text-xs) var(--font-mono);
+  margin-top: 8px;
+}
+
+.terms {
+  margin-top: 28px;
+}
+
+@media (hover: hover) {
+  .row:hover::before {
+    transform: scaleY(1);
+  }
+
+  .row:hover,
+  .row:hover .meta,
+  .row:hover .description {
+    color: var(--fill-hover-foreground);
+  }
+}
+
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 0;
+  }
+
+  .price {
+    text-align: left;
+  }
+}

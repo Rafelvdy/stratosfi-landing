@@ -1,0 +1,74 @@
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 110px 0 30vh;
+  overflow: hidden;
+}
+
+.inner {
+  width: 100%;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.mask > span {
+  display: inline-block;
+}
+
+.lede {
+  margin-top: 32px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.horizon {
+  --w: max(1800px, 170vw);
+  position: absolute;
+  left: 50%;
+  width: var(--w);
+  margin-left: calc(var(--w) / -2);
+  bottom: calc(22vh - max(288px, 27.2vw));
+  pointer-events: none;
+}
+
+.horizon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.haze {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 70;
+  opacity: 0.08;
+}
+
+.planet {
+  fill: var(--card);
+}
+
+.limb {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2.5;
+}
+
+.airglow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  opacity: 0.85;
+}
