@@ -20,7 +20,7 @@ export function Contact() {
             Or email <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>
           </p>
         </div>
-        <ContactForm email={site.email} />
+        <ContactForm email={site.email} replyTime={site.replyTime} />
       </div>
     </Section>
   );

@@ -49,7 +49,12 @@ The custom domains are created on the first deploy. Cloudflare refuses if `strat
 
 ## Contact form
 
-The form validates, then opens the visitor's email app with the enquiry written out to rafe@stratosfi.xyz. It needs no server or form service. To store enquiries instead, add a route handler and an email provider (for example Resend) and post to it from `ContactForm.tsx`.
+The form posts to `src/app/api/enquiry/route.ts`, which emails the enquiry to rafe@stratosfi.xyz through [Cloudflare Email Service](https://developers.cloudflare.com/email-service/). Replying to the email answers the visitor directly. Form options and the sender address are in `src/data/enquiry.ts`, and the checks shared by the form and the route are in `src/lib/enquiry.ts`.
+
+- **Bindings** (`wrangler.jsonc`): `EMAIL` may only send from enquiries@stratosfi.xyz to rafe@stratosfi.xyz, and `ENQUIRY_LIMIT` allows 3 enquiries a minute per IP address. Run `npm run cf-typegen` after changing them.
+- **Spam protection:** same-origin check, a hidden honeypot field, a 3-second minimum fill time and the rate limit. Bots that trip the first checks get a normal "sent" reply.
+- **One-time setup in Cloudflare:** onboard `stratosfi.xyz` under Email Service (it adds the sending DNS records under `cf-bounce` and `_dmarc`), and add rafe@stratosfi.xyz as a verified destination address. On the Workers Free plan, Email Service only sends to verified addresses, which is all this form needs.
+- If sending fails, the form shows the email address instead.
 
 ## Updating numbers
 
