@@ -1,0 +1,64 @@
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.input {
+  width: 100%;
+  font: 16px var(--font-body);
+  color: var(--foreground);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--input);
+  border-radius: 0;
+  padding: 12px 0;
+}
+
+.input:hover {
+  border-bottom-color: var(--foreground);
+}
+
+.input:focus-visible {
+  outline: none;
+  border-bottom: 3px solid var(--ring);
+  padding-bottom: 10.5px;
+}
+
+.input[aria-invalid="true"] {
+  border-bottom-color: var(--destructive);
+}
+
+.select {
+  appearance: none;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 6px center / 7px 7px no-repeat;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.error {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--destructive);
+}
+
+.submit {
+  justify-self: start;
+}
+
+.status {
+  font-size: var(--text-sm);
+  min-height: 1.5em;
+}

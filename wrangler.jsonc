@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stratosfi-landing",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference binding used by OpenNext; must match "name".
+    { "binding": "WORKER_SELF_REFERENCE", "service": "stratosfi-landing" }
+  ],
+  // Cloudflare Images powers next/image optimisation.
+  "images": { "binding": "IMAGES" },
+  "routes": [
+    { "pattern": "stratosfi.xyz", "custom_domain": true },
+    { "pattern": "www.stratosfi.xyz", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

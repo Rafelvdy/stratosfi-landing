@@ -1,0 +1,149 @@
+@import "../styles/brand.css";
+@import "../styles/base.css";
+@import "lenis/dist/lenis.css";
+
+/*
+  Global layer: element defaults and the shared type scale.
+  Components use semantic tokens only (see DESIGN.md). No hex values here.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: var(--text-base) / var(--lh-body) var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Layout */
+.wrap {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Type scale */
+.h1,
+.h2,
+.h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.02em;
+}
+
+.h1 {
+  font-size: var(--text-h1);
+  line-height: 0.92;
+  font-stretch: 118%;
+}
+
+.h2 {
+  font-size: var(--text-h2);
+  line-height: 0.95;
+}
+
+.h3 {
+  font-size: var(--text-h3);
+  line-height: 1;
+}
+
+.lede {
+  font-size: var(--text-lg);
+  color: var(--muted-foreground);
+  max-width: var(--measure);
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.fine {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 50;
+  padding: var(--space-3) var(--space-4);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* While the sky tween runs, sky sections let the body ground show through. */
+.js-sky main [data-mode="sky"][data-alt] {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

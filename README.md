@@ -11,6 +11,7 @@ npm install
 npm run dev     # http://localhost:3000
 npm run lint
 npm run build && npm start
+npm run preview # the production build in the Cloudflare Workers runtime
 ```
 
 ## Where things live
@@ -24,7 +25,7 @@ npm run build && npm start
 | Logo, buttons, links, section shell | `src/components/ui/` |
 | Header with the altimeter, footer | `src/components/layout/` |
 | All scroll and intro motion | `src/components/motion/Motion.tsx` (wired by `data-*` attributes) |
-| SEO and AI search | `src/app/layout.tsx` (metadata), `src/lib/jsonld.ts`, `src/app/{robots,sitemap,manifest}.ts`, `src/app/llms.txt/route.ts`, `src/app/opengraph-image.tsx` |
+| SEO and AI search | `src/app/layout.tsx` (metadata), `src/lib/jsonld.ts`, `src/app/{robots,sitemap,manifest}.ts`, `src/app/llms.txt/route.ts`, `src/app/opengraph-image.png` (social card, 1200x630) |
 | Design rules | `DESIGN.md`, brand brief in `docs/brand/IDENTITY.md` |
 
 ## SEO and AI search
@@ -34,6 +35,17 @@ npm run build && npm start
 - `robots.txt` explicitly allows search engines and AI assistants (GPTBot, ClaudeBot, PerplexityBot and others), plus `sitemap.xml`.
 - `/llms.txt`: a plain-text summary of services, prices, terms, work and FAQs for AI assistants, generated from the same data.
 - Semantic HTML: one `h1`, ordered headings, `dl` for facts, native `details` for the FAQ, descriptive alt text.
+
+## Hosting (Cloudflare Workers)
+
+The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare). Every page is prerendered, so the Worker mostly serves static files from Cloudflare's edge.
+
+- `wrangler.jsonc`: the Worker (`stratosfi-landing`), its bindings, and the custom domains `stratosfi.xyz` and `www.stratosfi.xyz`.
+- `open-next.config.ts`: the adapter config (prerendered pages are read from static assets).
+- Deploys run from Cloudflare Workers Builds, connected to this repo: a push to `main` builds with `npx opennextjs-cloudflare build` and deploys with `npx opennextjs-cloudflare deploy`. Other branches get preview URLs.
+- To deploy from a laptop instead: `npx wrangler login`, then `npm run deploy`.
+
+The custom domains are created on the first deploy. Cloudflare refuses if `stratosfi.xyz` or `www` already has an A, AAAA or CNAME record, so delete those first. Leave the iCloud mail records (MX, TXT, CNAME under `sig1._domainkey`) alone.
 
 ## Contact form
 
