@@ -10,7 +10,8 @@ import Lenis from "lenis";
  *
  * data-hero-line / data-hero-reveal / data-limb / data-horizon  lift-off intro and the earth falling away
  * data-rise       heading or block lifts in once
- * data-frame      screenshot frame unmasks; its [data-drift] image parallaxes
+ * data-frame      browser frame unmasks
+ * data-float      phone preview floats upward on scroll
  * data-track      process line draws with scroll
  * data-statement  [data-word] spans brighten word by word
  * main [data-mode="sky"][data-alt]  body ground tweens to each layer's colour as you climb
@@ -72,19 +73,20 @@ export function Motion() {
 
       gsap.utils.toArray<HTMLElement>("[data-frame]").forEach((frame) => {
         gsap.from(frame, {
-          clipPath: "inset(16% 10% 16% 10% round 6px)",
+          clipPath: "inset(16% 10% 16% 10% round 8px)",
           duration: 1.6,
           ease: "expo.out",
           scrollTrigger: { trigger: frame, start: "top 82%" },
         });
-        const image = frame.querySelector("[data-drift]");
-        if (image) {
-          gsap.fromTo(
-            image,
-            { yPercent: 5 },
-            { yPercent: -5, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } },
-          );
-        }
+      });
+
+      // Phone previews float up past their browser frames.
+      gsap.utils.toArray<HTMLElement>("[data-float]").forEach((phone) => {
+        gsap.fromTo(
+          phone,
+          { y: 56 },
+          { y: -40, ease: "none", scrollTrigger: { trigger: phone, start: "top bottom", end: "bottom top", scrub: true } },
+        );
       });
 
       gsap.from("[data-track]", {

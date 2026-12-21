@@ -3,7 +3,11 @@ export type CaseStudy = {
   url: string;
   domain: string;
   summary: string;
-  image: { src: string; alt: string };
+  /** Real captures of the live site: desktop at 1440x900 and phone at 390x844, both at 2x. */
+  screens: {
+    desktop: { src: string; alt: string };
+    mobile: { src: string; alt: string };
+  };
   facts: { label: string; value: string }[];
 };
 
@@ -14,9 +18,15 @@ export const work: CaseStudy[] = [
     domain: "dunstandetailing.com",
     summary:
       "A car detailing studio in Maidstone, Kent. A dark, photo-led single page with a looping video hero, a 20-photo gallery, reviews and the full service price list.",
-    image: {
-      src: "/images/dunstan.webp",
-      alt: "Dunstan Detailing home page: the headline Every car, expertly detailed over a video of a car being cleaned",
+    screens: {
+      desktop: {
+        src: "/images/work/dunstan-desktop.webp",
+        alt: "Dunstan Detailing home page on a laptop: the headline Every car, expertly detailed over a video still of a car, framed by orange corner marks",
+      },
+      mobile: {
+        src: "/images/work/dunstan-mobile.webp",
+        alt: "Dunstan Detailing home page on a phone: the same headline and an orange Contact button over a full-height photo of a car",
+      },
     },
     facts: [
       { label: "Status", value: "Live" },
@@ -29,10 +39,16 @@ export const work: CaseStudy[] = [
     url: "https://getonsett.com",
     domain: "getonsett.com",
     summary:
-      "A research site for a film production tool. Role-based question sets turn into pre-filled emails, so crews can explain how a script really becomes a call sheet.",
-    image: {
-      src: "/images/onsett.webp",
-      alt: "Onsett home page: the headline Call sheets shouldn't cost an AD their evening, beside an illustration of a desk at night",
+      "The launch site for Onsett, a production tool that builds each day's call sheet from the script and schedule. Pinned scroll scenes walk through the product, from script to sent sheet, ending in an early access sign-up.",
+    screens: {
+      desktop: {
+        src: "/images/work/onsett-desktop.webp",
+        alt: "Onsett home page on a laptop: the headline Call sheets out sooner, for the whole production, beside a line drawing of a desk in an arched window at night",
+      },
+      mobile: {
+        src: "/images/work/onsett-mobile.webp",
+        alt: "Onsett home page on a phone: the same headline, two buttons and the arched window drawing, with a 19:30 Without Onsett toggle below",
+      },
     },
     facts: [
       { label: "Status", value: "Live" },

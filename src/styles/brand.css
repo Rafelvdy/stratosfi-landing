@@ -20,6 +20,7 @@
   --flare-200:#FFB3B5;
   --white:#FFFFFF;
   --line-on-dark:rgba(255,255,255,.22);
+  --shade-night:rgba(7,11,43,.55); /* Stratopause at 55%, for lifted surfaces */
   --field-on-dark:rgba(255,255,255,.6);
 
   /* type */
@@ -29,6 +30,8 @@
   --font-mono:var(--font-geist-mono),ui-monospace,monospace; /* instrument readouts only */
   --display-stretch:125%;
   --radius:4px;
+  --radius-device:22px; /* phone previews only */
+  --shadow-lift:0 40px 80px -24px var(--shade-night),0 12px 24px -12px var(--shade-night);
 }
 
 /* semantic: cloud mode (light, default) */
