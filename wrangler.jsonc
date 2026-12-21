@@ -18,5 +18,15 @@
     { "pattern": "stratosfi.xyz", "custom_domain": true },
     { "pattern": "www.stratosfi.xyz", "custom_domain": true }
   ],
+  // Contact form enquiries: Cloudflare Email Service, locked to one sender and one recipient.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "rafe@stratosfi.xyz",
+      "allowed_sender_addresses": ["enquiries@stratosfi.xyz"]
+    }
+  ],
+  // At most 3 enquiries a minute from one IP address, per Cloudflare location.
+  "ratelimits": [{ "name": "ENQUIRY_LIMIT", "namespace_id": "1101", "simple": { "limit": 3, "period": 60 } }],
   "observability": { "enabled": true }
 }

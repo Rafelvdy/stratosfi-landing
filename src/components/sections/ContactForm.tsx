@@ -1,56 +1,74 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { needs } from "@/data/enquiry";
+import { HONEYPOT_FIELD, hasErrors, limits, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
 import styles from "./ContactForm.module.css";
 
-const needs = [
-  "One page website",
-  "Multi page website",
-  "Shop, logins or bookings",
-  "Hosting for an existing site",
-  "Not sure yet",
-] as const;
+type Status = { state: "idle" | "sending" | "sent" | "failed"; message?: string };
 
-type Errors = Partial<Record<"name" | "email", string>>;
+/** Sends the enquiry to /api/enquiry, which emails it to Rafe. If sending fails, it offers the email address instead. */
+export function ContactForm({ email, replyTime }: { email: string; replyTime: string }) {
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [status, setStatus] = useState<Status>({ state: "idle" });
+  const startedAt = useRef(0);
 
-/**
- * Validates, then opens the visitor's email app with the enquiry written out.
- * No third-party form service or server needed. Swap for an API route if enquiries should be stored.
- */
-export function ContactForm({ email }: { email: string }) {
-  const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState("");
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status.state === "sending") return;
     const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const from = String(data.get("email") ?? "").trim();
-    const need = String(data.get("need") ?? "");
-    const message = String(data.get("message") ?? "").trim();
+    const fields = Object.fromEntries(new FormData(form));
 
-    const next: Errors = {};
-    if (!name) next.name = "Add your name so I know who to reply to.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from)) next.email = "Add an email address like name@business.co.uk.";
-    setErrors(next);
-    if (next.name || next.email) {
-      setStatus("");
-      form.querySelector<HTMLInputElement>(next.name ? "#f-name" : "#f-email")?.focus();
+    const { errors: found } = validateEnquiry(fields);
+    setErrors(found);
+    if (hasErrors(found)) {
+      setStatus({ state: "idle" });
+      const first = (["name", "email", "message"] as const).find((key) => found[key]);
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
 
-    const subject = `Website enquiry: ${need}`;
-    const body = `Name: ${name}\nEmail: ${from}\nNeed: ${need}\n\n${message}`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus(`Your email app should open with your message ready to send. If it doesn't, email ${email}.`);
+    setStatus({ state: "sending", message: "Sending your message…" });
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...fields, startedAt: startedAt.current }),
+      });
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: EnquiryErrors };
+
+      if (response.ok && result.ok) {
+        form.reset();
+        setStatus({ state: "sent", message: `Thanks, your message is with me. I'll reply within ${replyTime}.` });
+      } else if (result.errors) {
+        setErrors(result.errors);
+        setStatus({ state: "idle" });
+      } else {
+        setStatus({ state: "failed", message: result.error });
+      }
+    } catch {
+      setStatus({ state: "failed" });
+    }
   }
+
+  const sending = status.state === "sending";
 
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate aria-label="Project enquiry">
       <Field id="f-name" label="Your name" error={errors.name}>
-        <input id="f-name" name="name" autoComplete="name" className={styles.input} {...aria("f-name", errors.name)} />
+        <input
+          id="f-name"
+          name="name"
+          autoComplete="name"
+          maxLength={limits.name}
+          className={styles.input}
+          {...aria("f-name", errors.name)}
+        />
       </Field>
       <Field id="f-email" label="Email" error={errors.email}>
         <input
@@ -59,6 +77,7 @@ export function ContactForm({ email }: { email: string }) {
           type="email"
           autoComplete="email"
           inputMode="email"
+          maxLength={limits.email}
           className={styles.input}
           {...aria("f-email", errors.email)}
         />
@@ -70,14 +89,41 @@ export function ContactForm({ email }: { email: string }) {
           ))}
         </select>
       </Field>
-      <Field id="f-msg" label="About your business">
-        <textarea id="f-msg" name="message" rows={4} className={`${styles.input} ${styles.textarea}`} />
+      <Field id="f-msg" label="About your business" error={errors.message}>
+        <textarea
+          id="f-msg"
+          name="message"
+          rows={4}
+          maxLength={limits.message}
+          className={`${styles.input} ${styles.textarea}`}
+          {...aria("f-msg", errors.message)}
+        />
       </Field>
-      <Button type="submit" className={styles.submit}>
-        Send enquiry
+
+      {/* Honeypot: hidden from people and screen readers, filled in by bots. */}
+      <div className={styles.trap} aria-hidden="true">
+        <label htmlFor="f-company">Company</label>
+        <input id="f-company" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <Button type="submit" className={styles.submit} busy={sending} disabled={sending}>
+        {sending ? "Sending…" : "Send enquiry"}
       </Button>
-      <p className={styles.status} role="status" aria-live="polite">
-        {status}
+      <p
+        className={[styles.status, status.state === "sent" && styles.sent, status.state === "failed" && styles.failed]
+          .filter(Boolean)
+          .join(" ")}
+        role="status"
+        aria-live="polite"
+      >
+        {status.state === "failed" ? (
+          <>
+            {status.message ?? "Your message didn't send."} Please email me at <a href={`mailto:${email}`}>{email}</a>{" "}
+            instead.
+          </>
+        ) : (
+          status.message
+        )}
       </p>
     </form>
   );

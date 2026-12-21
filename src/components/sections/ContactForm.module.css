@@ -62,3 +62,38 @@
   font-size: var(--text-sm);
   min-height: 1.5em;
 }
+
+.sent {
+  font-weight: 600;
+}
+
+.sent::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: currentColor; /* the glow ground is already success-green */
+  vertical-align: 0.1em;
+}
+
+.failed {
+  color: var(--destructive);
+  font-weight: 500;
+}
+
+.failed a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Honeypot: off-screen rather than display:none, which some bots skip. */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
