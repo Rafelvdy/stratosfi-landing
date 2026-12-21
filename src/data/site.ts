@@ -31,5 +31,5 @@ export const nav = [
 export const proof = [
   { value: "4 years", label: "building full-stack applications, front end to servers" },
   { value: "ETH Oxford", label: "competition winner at the University of Oxford" },
-  { value: "99%", label: "uptime across hosted sites, monitored every 5 minutes" },
+  { value: "99.9%", label: "uptime across hosted sites, monitored every 5 minutes" },
 ] as const;

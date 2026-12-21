@@ -53,4 +53,4 @@ The form validates, then opens the visitor's email app with the enquiry written 
 
 ## Updating numbers
 
-Visitor counts (`src/data/work.ts`) come from Cloudflare analytics, and uptime (`src/data/site.ts`) is the 99% target. Replace them with monitored figures as they come in, and bump `updated` in `src/data/site.ts`.
+Visitor counts (`src/data/work.ts`) come from Cloudflare analytics, and uptime (`src/data/site.ts`) is the 99.9% target. Replace them with monitored figures as they come in, and bump `updated` in `src/data/site.ts`.
