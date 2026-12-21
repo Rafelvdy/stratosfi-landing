@@ -27,7 +27,7 @@ export function buildJsonLd() {
         url: site.url,
         email: site.email,
         logo: `${site.url}/icon.svg`,
-        image: `${site.url}/opengraph-image`,
+        image: `${site.url}/opengraph-image.png`,
         description: site.description,
         slogan: site.shortTitle,
         areaServed: { "@type": "Country", name: site.areaServed },

@@ -4,6 +4,8 @@ import { hostingPlans, hostingTerms } from "@/data/hosting";
 import { work } from "@/data/work";
 import { faqs } from "@/data/faq";
 
+export const dynamic = "force-static";
+
 /** llms.txt: a plain-text summary for AI assistants (https://llmstxt.org), generated from the page's data. */
 export function GET() {
   const lines = [
